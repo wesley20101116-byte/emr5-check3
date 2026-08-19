@@ -1,0 +1,4501 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MyHealth Passport｜多國語言隨身電子病歷</title>
+
+<style>
+:root {
+    --blue-950: #0b2545;
+    --blue-900: #123b67;
+    --blue-800: #18558c;
+    --blue-700: #2478b8;
+    --blue-500: #55aee8;
+    --blue-300: #a9d9f5;
+    --blue-100: #eaf6ff;
+    --blue-50: #f6fbff;
+
+    --white: #ffffff;
+    --text: #18324a;
+    --muted: #6f8497;
+    --border: #d8e9f5;
+
+    --danger: #c74a55;
+    --warning: #f1b84b;
+
+    --shadow: 0 18px 50px rgba(21, 87, 130, 0.12);
+    --radius: 22px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family:
+        Inter,
+        "Noto Sans TC",
+        "Noto Sans KR",
+        "Noto Sans JP",
+        Arial,
+        sans-serif;
+
+    color: var(--text);
+
+    background:
+        linear-gradient(
+            135deg,
+            #f5fbff 0%,
+            #eef8ff 45%,
+            #ffffff 100%
+        );
+}
+
+/* =========================
+   APP LAYOUT
+========================= */
+
+.app {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    min-height: 100vh;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    position: sticky;
+    top: 0;
+
+    height: 100vh;
+
+    padding: 28px 18px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            180deg,
+            #0d3157,
+            #14558b 60%,
+            #2a86bf
+        );
+
+    overflow-y: auto;
+}
+
+.brand {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+
+    margin: 0 10px 28px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 15px;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 24px;
+
+    background: rgba(255,255,255,0.15);
+
+    backdrop-filter: blur(10px);
+}
+
+.brand h1 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.brand p {
+    font-size: 11px;
+    opacity: 0.75;
+    margin: 4px 0 0;
+}
+
+.nav {
+    display: grid;
+    gap: 7px;
+}
+
+.nav button {
+    border: 0;
+
+    background: transparent;
+
+    color: #dff3ff;
+
+    text-align: left;
+
+    padding: 12px 14px;
+
+    border-radius: 13px;
+
+    transition: 0.2s;
+
+    font-size: 14px;
+}
+
+.nav button:hover,
+.nav button.active {
+    background: rgba(255,255,255,0.16);
+    color: #ffffff;
+}
+
+.sidebar-bottom {
+    margin-top: 28px;
+
+    padding: 15px;
+
+    border:
+        1px solid rgba(255,255,255,0.16);
+
+    border-radius: 17px;
+
+    background:
+        rgba(255,255,255,0.08);
+}
+
+.lang-select {
+    width: 100%;
+
+    padding: 10px;
+
+    border:
+        1px solid rgba(255,255,255,0.25);
+
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #173b5e;
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.main {
+    min-width: 0;
+
+    padding: 28px 34px 70px;
+
+    max-width: 1500px;
+
+    width: 100%;
+}
+
+.topbar {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 24px;
+}
+
+.topbar h2 {
+    margin: 0;
+
+    font-size: 25px;
+}
+
+.topbar p {
+    margin: 5px 0 0;
+
+    color: var(--muted);
+}
+
+.actions {
+    display: flex;
+
+    gap: 9px;
+
+    flex-wrap: wrap;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn {
+    border:
+        1px solid var(--border);
+
+    background: #ffffff;
+
+    color: var(--blue-800);
+
+    padding: 10px 14px;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 6px 18px rgba(33,103,148,0.07);
+
+    transition: 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 9px 22px rgba(33,103,148,0.12);
+}
+
+.btn.primary {
+    background: var(--blue-700);
+
+    color: #ffffff;
+
+    border-color: var(--blue-700);
+}
+
+.btn.danger {
+    color: var(--danger);
+}
+
+/* =========================
+   GRID
+========================= */
+
+.grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(12, 1fr);
+
+    gap: 18px;
+}
+
+.span-12 {
+    grid-column: span 12;
+}
+
+.span-8 {
+    grid-column: span 8;
+}
+
+.span-6 {
+    grid-column: span 6;
+}
+
+.span-4 {
+    grid-column: span 4;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card {
+    background:
+        rgba(255,255,255,0.9);
+
+    border:
+        1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    padding: 21px;
+
+    box-shadow: var(--shadow);
+
+    backdrop-filter: blur(10px);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    background:
+        linear-gradient(
+            135deg,
+            #dff3ff,
+            #f9fdff
+        );
+
+    overflow: hidden;
+
+    position: relative;
+}
+
+.hero::after {
+    content: "";
+
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    border-radius: 50%;
+
+    right: -70px;
+    top: -90px;
+
+    background:
+        rgba(80,177,235,0.16);
+}
+
+.hero-content {
+    position: relative;
+
+    z-index: 1;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    align-items: center;
+}
+
+.avatar {
+    width: 76px;
+    height: 76px;
+
+    border-radius: 25px;
+
+    background: #ffffff;
+
+    display: grid;
+
+    place-items: center;
+
+    font-size: 32px;
+
+    border:
+        1px solid var(--border);
+}
+
+.metric-row {
+    display: flex;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+}
+
+.metric {
+    background: #ffffff;
+
+    border:
+        1px solid var(--border);
+
+    padding: 12px 16px;
+
+    border-radius: 15px;
+
+    min-width: 120px;
+}
+
+.metric strong {
+    display: block;
+
+    font-size: 20px;
+
+    color: var(--blue-800);
+}
+
+.metric small {
+    color: var(--muted);
+}
+
+/* =========================
+   CARD TITLE
+========================= */
+
+.card-title {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 15px;
+
+    gap: 10px;
+}
+
+.card-title h3 {
+    margin: 0;
+
+    font-size: 17px;
+}
+
+.badge {
+    font-size: 11px;
+
+    padding: 5px 9px;
+
+    border-radius: 99px;
+
+    background: var(--blue-100);
+
+    color: var(--blue-800);
+
+    white-space: nowrap;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.field label {
+    display: block;
+
+    font-size: 12px;
+
+    color: var(--muted);
+
+    margin-bottom: 6px;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+
+    border:
+        1px solid var(--border);
+
+    background: var(--blue-50);
+
+    padding: 11px 12px;
+
+    border-radius: 11px;
+
+    outline: none;
+
+    color: var(--text);
+
+    transition: 0.2s;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--blue-500);
+
+    box-shadow:
+        0 0 0 3px rgba(85,174,232,0.12);
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.field textarea {
+    min-height: 95px;
+
+    resize: vertical;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+/* =========================
+   RECORD LIST
+========================= */
+
+.list {
+    display: grid;
+
+    gap: 10px;
+}
+
+.list-item {
+    padding: 13px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 14px;
+
+    background: #fbfdff;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    align-items: flex-start;
+}
+
+.item-main strong {
+    display: block;
+
+    margin-bottom: 4px;
+}
+
+.item-main span {
+    font-size: 12px;
+
+    color: var(--muted);
+}
+
+.icon-btn {
+    border: 0;
+
+    background: var(--blue-100);
+
+    color: var(--blue-800);
+
+    border-radius: 9px;
+
+    padding: 7px 9px;
+}
+
+.empty {
+    color: var(--muted);
+
+    text-align: center;
+
+    padding: 20px;
+
+    border:
+        1px dashed var(--border);
+
+    border-radius: 14px;
+}
+
+/* =========================
+   ALERT
+========================= */
+
+.alert {
+    padding: 13px 15px;
+
+    border-radius: 14px;
+
+    background: #fff8e8;
+
+    border:
+        1px solid #f4dfab;
+
+    color: #7b5a18;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+/* =========================
+   PROGRESS
+========================= */
+
+.progress {
+    height: 8px;
+
+    background: #e6f2fa;
+
+    border-radius: 99px;
+
+    overflow: hidden;
+}
+
+.progress > div {
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #54aee9,
+            #2677b7
+        );
+
+    width: 0;
+
+    transition: 0.4s;
+}
+
+/* =========================
+   TOAST
+========================= */
+
+.toast {
+    position: fixed;
+
+    right: 24px;
+    bottom: 24px;
+
+    background: #123b67;
+
+    color: #ffffff;
+
+    padding: 12px 17px;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 10px 35px rgba(0,0,0,0.18);
+
+    opacity: 0;
+
+    transform: translateY(10px);
+
+    pointer-events: none;
+
+    transition: 0.25s;
+
+    z-index: 20;
+}
+
+.toast.show {
+    opacity: 1;
+
+    transform: none;
+}
+
+/* =========================
+   FOOTER NOTE
+========================= */
+
+.footer-note {
+    font-size: 11px;
+
+    color: var(--muted);
+
+    line-height: 1.6;
+
+    margin-top: 18px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width: 980px) {
+
+    .app {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: relative;
+
+        height: auto;
+    }
+
+    .nav {
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .span-8,
+    .span-6,
+    .span-4 {
+        grid-column: span 12;
+    }
+}
+
+@media(max-width: 620px) {
+
+    .main {
+        padding: 18px;
+    }
+
+    .nav {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+    .topbar {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- ==================================================
+     SIDEBAR
+================================================== -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            ✚
+        </div>
+
+        <div>
+            <h1>MyHealth Passport</h1>
+            <p>Personal Health Record</p>
+        </div>
+
+    </div>
+
+    <div class="nav">
+
+        <button class="active" data-section="dashboard">
+            ⌂
+            <span data-i18n="nav.dashboard">
+                總覽
+            </span>
+        </button>
+
+        <button data-section="personal">
+            👤
+            <span data-i18n="nav.personal">
+                個人史
+            </span>
+        </button>
+
+        <button data-section="medical">
+            🩺
+            <span data-i18n="nav.medical">
+                疾病史
+            </span>
+        </button>
+
+        <button data-section="family">
+            👨‍👩‍👧
+            <span data-i18n="nav.family">
+                家族史
+            </span>
+        </button>
+
+        <button data-section="surgery">
+            ⚕
+            <span data-i18n="nav.surgery">
+                手術史
+            </span>
+        </button>
+
+        <button data-section="medications">
+            💊
+            <span data-i18n="nav.meds">
+                用藥史
+            </span>
+        </button>
+
+        <button data-section="allergy">
+            ⚠
+            <span data-i18n="nav.allergy">
+                過敏史
+            </span>
+        </button>
+
+        <button data-section="lifestyle">
+            ☀
+            <span data-i18n="nav.life">
+                生活習慣
+            </span>
+        </button>
+
+        <button data-section="vaccine">
+            🛡
+            <span data-i18n="nav.vaccine">
+                疫苗紀錄
+            </span>
+        </button>
+
+        <button data-section="emergency">
+            ☎
+            <span data-i18n="nav.emergency">
+                緊急聯絡
+            </span>
+        </button>
+
+        <button data-section="notes">
+            📝
+            <span data-i18n="nav.notes">
+                備註與文件
+            </span>
+        </button>
+
+    </div>
+
+    <div class="sidebar-bottom">
+
+        <div style="font-size:12px;margin-bottom:8px">
+
+            🌐
+
+            <span data-i18n="language">
+                語言
+            </span>
+
+        </div>
+
+        <select
+            class="lang-select"
+            id="languageSelect"
+        >
+
+            <option value="zh">
+                繁體中文
+            </option>
+
+            <option value="en">
+                English
+            </option>
+
+            <option value="ja">
+                日本語
+            </option>
+
+            <option value="ko">
+                한국어
+            </option>
+
+            <option value="vi">
+                Tiếng Việt
+            </option>
+
+        </select>
+
+    </div>
+
+</aside>
+
+
+<!-- ==================================================
+     MAIN
+================================================== -->
+
+<main class="main">
+
+    <!-- TOP BAR -->
+
+    <div class="topbar">
+
+        <div>
+
+            <h2 data-i18n="title">
+                我的隨身電子病歷
+            </h2>
+
+            <p data-i18n="subtitle">
+                把重要健康資訊集中在一個漂亮、容易閱讀的地方。
+            </p>
+
+        </div>
+
+        <div class="actions">
+
+            <button
+                class="btn"
+                id="exportBtn"
+            >
+                ⇩
+                <span data-i18n="export">
+                    匯出 JSON
+                </span>
+            </button>
+
+            <button
+                class="btn primary"
+                id="saveBtn"
+            >
+                ✓
+                <span data-i18n="save">
+                    儲存
+                </span>
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         DASHBOARD
+    ================================================== -->
+
+    <div
+        id="dashboard"
+        class="section active"
+    >
+
+        <div class="grid">
+
+            <!-- HERO -->
+
+            <div class="card hero span-12">
+
+                <div class="hero-content">
+
+                    <div
+                        style="
+                        display:flex;
+                        gap:16px;
+                        align-items:center
+                        "
+                    >
+
+                        <div class="avatar">
+                            ❤
+                        </div>
+
+                        <div>
+
+                            <div class="badge"
+                                 data-i18n="private">
+
+                                私人健康資料
+
+                            </div>
+
+                            <h2
+                                id="heroName"
+                                style="margin:8px 0 4px"
+                            >
+                                Your Name
+                            </h2>
+
+                            <div
+                                style="color:var(--muted)"
+                                id="heroMeta"
+                            >
+                                —
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric-row">
+
+                        <div class="metric">
+
+                            <strong id="completion">
+                                0%
+                            </strong>
+
+                            <small data-i18n="complete">
+                                資料完整度
+                            </small>
+
+                        </div>
+
+
+                        <div class="metric">
+
+                            <strong id="medCount">
+                                0
+                            </strong>
+
+                            <small data-i18n="medCount">
+                                用藥項目
+                            </small>
+
+                        </div>
+
+
+                        <div class="metric">
+
+                            <strong id="allergyCount">
+                                0
+                            </strong>
+
+                            <small data-i18n="allergyCount">
+                                過敏項目
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK SUMMARY -->
+
+            <div class="card span-8">
+
+                <div class="card-title">
+
+                    <h3 data-i18n="quick">
+                        快速健康摘要
+                    </h3>
+
+                    <span
+                        class="badge"
+                        data-i18n="live"
+                    >
+                        即時
+                    </span>
+
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="field">
+
+                        <label data-i18n="blood">
+                            血型
+                        </label>
+
+                        <input
+                            id="dashBlood"
+                            readonly
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label data-i18n="height">
+                            身高
+                        </label>
+
+                        <input
+                            id="dashHeight"
+                            readonly
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label data-i18n="weight">
+                            體重
+                        </label>
+
+                        <input
+                            id="dashWeight"
+                            readonly
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label data-i18n="updated">
+                            最後更新
+                        </label>
+
+                        <input
+                            id="dashUpdated"
+                            readonly
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- IMPORTANT NOTICE -->
+
+            <div class="card span-4">
+
+                <div class="card-title">
+
+                    <h3 data-i18n="important">
+                        重要提醒
+                    </h3>
+
+                </div>
+
+                <div
+                    class="alert"
+                    data-i18n="alert"
+                >
+
+                    本網站適合個人整理健康資訊，
+                    不取代醫師診療或醫療院所正式病歷。
+                    請妥善保護匯出的資料。
+
+                </div>
+
+            </div>
+
+
+            <!-- PROGRESS -->
+
+            <div class="card span-12">
+
+                <div class="card-title">
+
+                    <h3 data-i18n="progress">
+                        資料完成度
+                    </h3>
+
+                    <span id="progressText">
+                        0 / 0
+                    </span>
+
+                </div>
+
+                <div class="progress">
+
+                    <div id="progressBar"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         PERSONAL
+    ================================================== -->
+
+    <div
+        id="personal"
+        class="section"
+    >
+
+        <div class="card">
+
+            <div class="card-title">
+
+                <h3 data-i18n="personalTitle">
+                    個人基本資料
+                </h3>
+
+                <span class="badge">
+                    01
+                </span>
+
+            </div>
+
+            <div class="form-grid">
+
+                <div class="field">
+
+                    <label data-i18n="name">
+                        姓名
+                    </label>
+
+                    <input
+                        data-key="name"
+                        placeholder="Your Name"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="dob">
+                        出生日期
+                    </label>
+
+                    <input
+                        type="date"
+                        data-key="dob"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="gender">
+                        性別
+                    </label>
+
+                    <select data-key="gender">
+
+                        <option value="">
+                            —
+                        </option>
+
+                        <option>
+                            男
+                        </option>
+
+                        <option>
+                            女
+                        </option>
+
+                        <option>
+                            其他
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="blood">
+                        血型
+                    </label>
+
+                    <select data-key="blood">
+
+                        <option value="">
+                            —
+                        </option>
+
+                        <option>
+                            A+
+                        </option>
+
+                        <option>
+                            A-
+                        </option>
+
+                        <option>
+                            B+
+                        </option>
+
+                        <option>
+                            B-
+                        </option>
+
+                        <option>
+                            AB+
+                        </option>
+
+                        <option>
+                            AB-
+                        </option>
+
+                        <option>
+                            O+
+                        </option>
+
+                        <option>
+                            O-
+                        </option>
+
+                        <option>
+                            不明
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="height">
+                        身高（cm）
+                    </label>
+
+                    <input
+                        data-key="height"
+                        type="number"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="weight">
+                        體重（kg）
+                    </label>
+
+                    <input
+                        data-key="weight"
+                        type="number"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="nationality">
+                        國籍／居住地
+                    </label>
+
+                    <input
+                        data-key="nationality"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="id">
+                        醫療識別資訊（選填）
+                    </label>
+
+                    <input
+                        data-key="medicalId"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="phone">
+                        電話
+                    </label>
+
+                    <input
+                        data-key="phone"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="email">
+                        電子郵件
+                    </label>
+
+                    <input
+                        data-key="email"
+                    >
+
+                </div>
+
+
+                <div class="field full">
+
+                    <label data-i18n="address">
+                        地址
+                    </label>
+
+                    <input
+                        data-key="address"
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         MEDICAL HISTORY
+    ================================================== -->
+
+    <div
+        id="medical"
+        class="section"
+    >
+
+        <div class="card">
+
+            <div class="card-title">
+
+                <h3 data-i18n="medicalTitle">
+                    疾病史／既往病史
+                </h3>
+
+                <span
+                    class="badge"
+                    data-i18n="medicalHint"
+                >
+                    診斷、慢性病、重大疾病
+                </span>
+
+            </div>
+
+            <div class="form-grid">
+
+                <div class="field">
+
+                    <label data-i18n="condition">
+                        疾病／診斷名稱
+                    </label>
+
+                    <input id="condition">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="diagnosed">
+                        診斷日期
+                    </label>
+
+                    <input
+                        id="diagnosed"
+                        type="date"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="status">
+                        目前狀態
+                    </label>
+
+                    <select id="conditionStatus">
+
+                        <option>
+                            目前治療中
+                        </option>
+
+                        <option>
+                            已痊癒
+                        </option>
+
+                        <option>
+                            穩定追蹤
+                        </option>
+
+                        <option>
+                            不明
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="doctor">
+                        主要醫療院所／醫師
+                    </label>
+
+                    <input id="conditionDoctor">
+
+                </div>
+
+
+                <div class="field full">
+
+                    <label data-i18n="detail">
+                        備註
+                    </label>
+
+                    <textarea id="conditionDetail"></textarea>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="btn primary"
+                style="margin-top:12px"
+                onclick="addRecord('conditions')"
+            >
+
+                ＋
+
+                <span data-i18n="add">
+                    新增紀錄
+                </span>
+
+            </button>
+
+
+            <div
+                class="list"
+                id="conditionsList"
+                style="margin-top:14px"
+            ></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         FAMILY HISTORY
+    ================================================== -->
+
+    <div
+        id="family"
+        class="section"
+    >
+
+        <div class="card">
+
+            <div class="card-title">
+
+                <h3 data-i18n="familyTitle">
+                    家族病史
+                </h3>
+
+                <span
+                    class="badge"
+                    data-i18n="familyHint"
+                >
+                    父母、兄弟姊妹、祖父母等
+                </span>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="field">
+
+                    <label data-i18n="relative">
+                        親屬
+                    </label>
+
+                    <input
+                        id="relative"
+                        placeholder="例如：父親"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="familyDisease">
+                        疾病
+                    </label>
+
+                    <input id="familyDisease">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="age">
+                        發病／診斷年齡
+                    </label>
+
+                    <input
+                        id="familyAge"
+                        type="number"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="familyStatus">
+                        目前狀況
+                    </label>
+
+                    <input id="familyStatus">
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="btn primary"
+                style="margin-top:12px"
+                onclick="addRecord('family')"
+            >
+
+                ＋
+
+                <span data-i18n="add">
+                    新增紀錄
+                </span>
+
+            </button>
+
+
+            <div
+                class="list"
+                id="familyList"
+                style="margin-top:14px"
+            ></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         SURGERY
+    ================================================== -->
+
+    <div
+        id="surgery"
+        class="section"
+    >
+
+        <div class="card">
+
+            <div class="card-title">
+
+                <h3 data-i18n="surgeryTitle">
+                    手術／住院史
+                </h3>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="field">
+
+                    <label data-i18n="operation">
+                        手術／處置名稱
+                    </label>
+
+                    <input id="operation">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="operationDate">
+                        日期
+                    </label>
+
+                    <input
+                        id="operationDate"
+                        type="date"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="hospital">
+                        醫院／院所
+                    </label>
+
+                    <input id="hospital">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="anesthesia">
+                        麻醉方式（若知道）
+                    </label>
+
+                    <input id="anesthesia">
+
+                </div>
+
+
+                <div class="field full">
+
+                    <label data-i18n="operationNote">
+                        結果／併發症／備註
+                    </label>
+
+                    <textarea id="operationNote"></textarea>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="btn primary"
+                style="margin-top:12px"
+                onclick="addRecord('surgeries')"
+            >
+
+                ＋
+
+                <span data-i18n="add">
+                    新增紀錄
+                </span>
+
+            </button>
+
+
+            <div
+                class="list"
+                id="surgeriesList"
+                style="margin-top:14px"
+            ></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         MEDICATIONS
+    ================================================== -->
+
+    <div
+        id="medications"
+        class="section"
+    >
+
+        <div class="card">
+
+            <div class="card-title">
+
+                <h3 data-i18n="medTitle">
+                    用藥史／目前用藥
+                </h3>
+
+                <span
+                    class="badge"
+                    data-i18n="medHint"
+                >
+                    處方藥、成藥、保健品
+                </span>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="field">
+
+                    <label data-i18n="drug">
+                        藥品名稱
+                    </label>
+
+                    <input id="drug">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="dose">
+                        劑量／單位
+                    </label>
+
+                    <input id="dose">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="frequency">
+                        頻率
+                    </label>
+
+                    <input
+                        id="frequency"
+                        placeholder="例如：每日 2 次"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="reason">
+                        用途
+                    </label>
+
+                    <input id="reason">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="start">
+                        開始日期
+                    </label>
+
+                    <input
+                        id="start"
+                        type="date"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="end">
+                        結束日期
+                    </label>
+
+                    <input
+                        id="end"
+                        type="date"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="btn primary"
+                style="margin-top:12px"
+                onclick="addRecord('medications')"
+            >
+
+                ＋
+
+                <span data-i18n="add">
+                    新增紀錄
+                </span>
+
+            </button>
+
+
+            <div
+                class="list"
+                id="medicationsList"
+                style="margin-top:14px"
+            ></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         ALLERGY
+    ================================================== -->
+
+    <div
+        id="allergy"
+        class="section"
+    >
+
+        <div class="card">
+
+            <div class="card-title">
+
+                <h3 data-i18n="allergyTitle">
+                    過敏史
+                </h3>
+
+                <span
+                    class="badge"
+                    data-i18n="allergyHint"
+                >
+                    藥物、食物、環境
+                </span>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="field">
+
+                    <label data-i18n="allergen">
+                        過敏原
+                    </label>
+
+                    <input id="allergen">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="allergyType">
+                        類型
+                    </label>
+
+                    <select id="allergyType">
+
+                        <option>
+                            藥物
+                        </option>
+
+                        <option>
+                            食物
+                        </option>
+
+                        <option>
+                            環境
+                        </option>
+
+                        <option>
+                            其他
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="field full">
+
+                    <label data-i18n="reaction">
+                        反應／症狀
+                    </label>
+
+                    <textarea id="reaction"></textarea>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="btn primary"
+                style="margin-top:12px"
+                onclick="addRecord('allergies')"
+            >
+
+                ＋
+
+                <span data-i18n="add">
+                    新增紀錄
+                </span>
+
+            </button>
+
+
+            <div
+                class="list"
+                id="allergiesList"
+                style="margin-top:14px"
+            ></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         LIFESTYLE
+    ================================================== -->
+
+    <div
+        id="lifestyle"
+        class="section"
+    >
+
+        <div class="card">
+
+            <div class="card-title">
+
+                <h3 data-i18n="lifeTitle">
+                    生活習慣與其他重要史
+                </h3>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="field">
+
+                    <label data-i18n="smoking">
+                        吸菸
+                    </label>
+
+                    <select data-key="smoking">
+
+                        <option>
+                            從不
+                        </option>
+
+                        <option>
+                            曾經
+                        </option>
+
+                        <option>
+                            目前
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="alcohol">
+                        飲酒
+                    </label>
+
+                    <select data-key="alcohol">
+
+                        <option>
+                            從不
+                        </option>
+
+                        <option>
+                            偶爾
+                        </option>
+
+                        <option>
+                            經常
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="exercise">
+                        運動
+                    </label>
+
+                    <input
+                        data-key="exercise"
+                        placeholder="頻率／種類"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="diet">
+                        飲食
+                    </label>
+
+                    <input
+                        data-key="diet"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="sleep">
+                        睡眠
+                    </label>
+
+                    <input
+                        data-key="sleep"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="occupation">
+                        職業／工作環境
+                    </label>
+
+                    <input
+                        data-key="occupation"
+                    >
+
+                </div>
+
+
+                <div class="field full">
+
+                    <label data-i18n="otherHistory">
+                        其他重要資訊
+                    </label>
+
+                    <textarea
+                        data-key="otherHistory"
+                        placeholder="例如：輸血史、旅遊史、職業暴露、牙科史、婦產科史（如適用）等"
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         VACCINES
+    ================================================== -->
+
+    <div
+        id="vaccine"
+        class="section"
+    >
+
+        <div class="card">
+
+            <div class="card-title">
+
+                <h3 data-i18n="vaccineTitle">
+                    疫苗／預防接種紀錄
+                </h3>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="field">
+
+                    <label data-i18n="vaccineName">
+                        疫苗名稱
+                    </label>
+
+                    <input id="vaccineName">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="vaccineDate">
+                        接種日期
+                    </label>
+
+                    <input
+                        id="vaccineDate"
+                        type="date"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="doseNo">
+                        第幾劑
+                    </label>
+
+                    <input id="doseNo">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="vaccinePlace">
+                        接種院所
+                    </label>
+
+                    <input id="vaccinePlace">
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="btn primary"
+                style="margin-top:12px"
+                onclick="addRecord('vaccines')"
+            >
+
+                ＋
+
+                <span data-i18n="add">
+                    新增紀錄
+                </span>
+
+            </button>
+
+
+            <div
+                class="list"
+                id="vaccinesList"
+                style="margin-top:14px"
+            ></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         EMERGENCY
+    ================================================== -->
+
+    <div
+        id="emergency"
+        class="section"
+    >
+
+        <div class="card">
+
+            <div class="card-title">
+
+                <h3 data-i18n="emergencyTitle">
+                    緊急聯絡人與醫療偏好
+                </h3>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="field">
+
+                    <label data-i18n="contactName">
+                        聯絡人
+                    </label>
+
+                    <input
+                        data-key="contactName"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="relation">
+                        關係
+                    </label>
+
+                    <input
+                        data-key="relation"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="contactPhone">
+                        電話
+                    </label>
+
+                    <input
+                        data-key="contactPhone"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="contactLang">
+                        偏好語言
+                    </label>
+
+                    <input
+                        data-key="contactLang"
+                    >
+
+                </div>
+
+
+                <div class="field full">
+
+                    <label data-i18n="emergencyNote">
+                        緊急醫療備註
+                    </label>
+
+                    <textarea
+                        data-key="emergencyNote"
+                        placeholder="例如：需要翻譯、重要醫療偏好、緊急處置相關資訊等"
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         NOTES
+    ================================================== -->
+
+    <div
+        id="notes"
+        class="section"
+    >
+
+        <div class="card">
+
+            <div class="card-title">
+
+                <h3 data-i18n="notesTitle">
+                    備註與文件索引
+                </h3>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="field">
+
+                    <label data-i18n="insurance">
+                        保險／醫療保障資訊
+                    </label>
+
+                    <input
+                        data-key="insurance"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label data-i18n="clinic">
+                        常用醫療院所
+                    </label>
+
+                    <input
+                        data-key="clinic"
+                    >
+
+                </div>
+
+
+                <div class="field full">
+
+                    <label data-i18n="notes">
+                        其他備註
+                    </label>
+
+                    <textarea
+                        data-key="notes"
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="footer-note"
+                data-i18n="privacy"
+            >
+
+                資料會儲存在本瀏覽器的 localStorage。
+                這個範例沒有後端伺服器，也不會自動把資料上傳到網路。
+                正式使用時，仍應加入加密、登入、備份、權限控管與醫療法規合規機制。
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+</div>
+
+
+<!-- Toast -->
+
+<div
+    class="toast"
+    id="toast"
+></div>
+
+
+<script>
+
+/* ==========================================================
+   LANGUAGE DATA
+========================================================== */
+
+const I18N = {
+
+    zh: {
+
+        "nav.dashboard":"總覽",
+        "nav.personal":"個人史",
+        "nav.medical":"疾病史",
+        "nav.family":"家族史",
+        "nav.surgery":"手術史",
+        "nav.meds":"用藥史",
+        "nav.allergy":"過敏史",
+        "nav.life":"生活習慣",
+        "nav.vaccine":"疫苗紀錄",
+        "nav.emergency":"緊急聯絡",
+        "nav.notes":"備註與文件",
+
+        "language":"語言",
+
+        "title":"我的隨身電子病歷",
+
+        "subtitle":
+            "把重要健康資訊集中在一個漂亮、容易閱讀的地方。",
+
+        "export":"匯出 JSON",
+
+        "save":"儲存",
+
+        "private":"私人健康資料",
+
+        "complete":"資料完整度",
+
+        "medCount":"用藥項目",
+
+        "allergyCount":"過敏項目",
+
+        "quick":"快速健康摘要",
+
+        "live":"即時",
+
+        "blood":"血型",
+
+        "height":"身高",
+
+        "weight":"體重",
+
+        "updated":"最後更新",
+
+        "important":"重要提醒",
+
+        "alert":
+            "本網站適合個人整理健康資訊，不取代醫師診療或醫療院所正式病歷。請妥善保護匯出的資料。",
+
+        "progress":"資料完成度",
+
+        "personalTitle":"個人基本資料",
+
+        "name":"姓名",
+
+        "dob":"出生日期",
+
+        "gender":"性別",
+
+        "nationality":"國籍／居住地",
+
+        "id":"醫療識別資訊（選填）",
+
+        "phone":"電話",
+
+        "email":"電子郵件",
+
+        "address":"地址",
+
+        "medicalTitle":"疾病史／既往病史",
+
+        "medicalHint":"診斷、慢性病、重大疾病",
+
+        "condition":"疾病／診斷名稱",
+
+        "diagnosed":"診斷日期",
+
+        "status":"目前狀態",
+
+        "doctor":"主要醫療院所／醫師",
+
+        "detail":"備註",
+
+        "familyTitle":"家族病史",
+
+        "familyHint":"父母、兄弟姊妹、祖父母等",
+
+        "relative":"親屬",
+
+        "familyDisease":"疾病",
+
+        "age":"發病／診斷年齡",
+
+        "familyStatus":"目前狀況",
+
+        "surgeryTitle":"手術／住院史",
+
+        "operation":"手術／處置名稱",
+
+        "operationDate":"日期",
+
+        "hospital":"醫院／院所",
+
+        "anesthesia":"麻醉方式（若知道）",
+
+        "operationNote":"結果／併發症／備註",
+
+        "medTitle":"用藥史／目前用藥",
+
+        "medHint":"處方藥、成藥、保健品",
+
+        "drug":"藥品名稱",
+
+        "dose":"劑量／單位",
+
+        "frequency":"頻率",
+
+        "reason":"用途",
+
+        "start":"開始日期",
+
+        "end":"結束日期",
+
+        "allergyTitle":"過敏史",
+
+        "allergyHint":"藥物、食物、環境",
+
+        "allergen":"過敏原",
+
+        "allergyType":"類型",
+
+        "reaction":"反應／症狀",
+
+        "lifeTitle":"生活習慣與其他重要史",
+
+        "smoking":"吸菸",
+
+        "alcohol":"飲酒",
+
+        "exercise":"運動",
+
+        "diet":"飲食",
+
+        "sleep":"睡眠",
+
+        "occupation":"職業／工作環境",
+
+        "otherHistory":"其他重要資訊",
+
+        "vaccineTitle":"疫苗／預防接種紀錄",
+
+        "vaccineName":"疫苗名稱",
+
+        "vaccineDate":"接種日期",
+
+        "doseNo":"第幾劑",
+
+        "vaccinePlace":"接種院所",
+
+        "emergencyTitle":
+            "緊急聯絡人與醫療偏好",
+
+        "contactName":"聯絡人",
+
+        "relation":"關係",
+
+        "contactPhone":"電話",
+
+        "contactLang":"偏好語言",
+
+        "emergencyNote":"緊急醫療備註",
+
+        "notesTitle":"備註與文件索引",
+
+        "insurance":"保險／醫療保障資訊",
+
+        "clinic":"常用醫療院所",
+
+        "notes":"其他備註",
+
+        "privacy":
+            "資料會儲存在本瀏覽器的 localStorage。這個範例沒有後端伺服器，也不會自動把資料上傳到網路。正式使用時，仍應加入加密、登入、備份、權限控管與醫療法規合規機制。",
+
+        "add":"新增紀錄",
+
+        "saved":"已儲存",
+
+        "deleted":"已刪除",
+
+        "exported":"已匯出資料"
+    },
+
+
+    en: {
+
+        "nav.dashboard":"Dashboard",
+        "nav.personal":"Personal",
+        "nav.medical":"Medical History",
+        "nav.family":"Family History",
+        "nav.surgery":"Surgery",
+        "nav.meds":"Medications",
+        "nav.allergy":"Allergies",
+        "nav.life":"Lifestyle",
+        "nav.vaccine":"Vaccines",
+        "nav.emergency":"Emergency",
+        "nav.notes":"Notes & Files",
+
+        "language":"Language",
+
+        "title":"My Personal Health Record",
+
+        "subtitle":
+            "Keep essential health information organized in one beautiful, easy-to-read place.",
+
+        "export":"Export JSON",
+
+        "save":"Save",
+
+        "private":"Private Health Data",
+
+        "complete":"Completeness",
+
+        "medCount":"Medications",
+
+        "allergyCount":"Allergies",
+
+        "quick":"Quick Health Summary",
+
+        "live":"LIVE",
+
+        "blood":"Blood Type",
+
+        "height":"Height",
+
+        "weight":"Weight",
+
+        "updated":"Last Updated",
+
+        "important":"Important Notice",
+
+        "alert":
+            "This website is for organizing personal health information and does not replace professional medical care or an official medical record. Protect exported data carefully.",
+
+        "progress":"Data Completeness",
+
+        "personalTitle":"Personal Information",
+
+        "name":"Name",
+
+        "dob":"Date of Birth",
+
+        "gender":"Gender",
+
+        "nationality":"Nationality / Residence",
+
+        "id":"Medical Identifier (Optional)",
+
+        "phone":"Phone",
+
+        "email":"Email",
+
+        "address":"Address",
+
+        "medicalTitle":"Medical / Past History",
+
+        "medicalHint":
+            "Diagnoses, chronic or major conditions",
+
+        "condition":"Condition / Diagnosis",
+
+        "diagnosed":"Diagnosis Date",
+
+        "status":"Current Status",
+
+        "doctor":"Main Clinic / Physician",
+
+        "detail":"Notes",
+
+        "familyTitle":"Family Medical History",
+
+        "familyHint":
+            "Parents, siblings, grandparents, etc.",
+
+        "relative":"Relative",
+
+        "familyDisease":"Condition",
+
+        "age":"Age at Onset / Diagnosis",
+
+        "familyStatus":"Current Status",
+
+        "surgeryTitle":"Surgery / Hospitalization",
+
+        "operation":"Procedure / Surgery",
+
+        "operationDate":"Date",
+
+        "hospital":"Hospital / Clinic",
+
+        "anesthesia":
+            "Anesthesia (if known)",
+
+        "operationNote":
+            "Outcome / Complications / Notes",
+
+        "medTitle":
+            "Medication History / Current Medications",
+
+        "medHint":
+            "Prescription, OTC, supplements",
+
+        "drug":"Medication",
+
+        "dose":"Dose / Unit",
+
+        "frequency":"Frequency",
+
+        "reason":"Purpose",
+
+        "start":"Start Date",
+
+        "end":"End Date",
+
+        "allergyTitle":"Allergy History",
+
+        "allergyHint":
+            "Medication, food, environmental",
+
+        "allergen":"Allergen",
+
+        "allergyType":"Type",
+
+        "reaction":
+            "Reaction / Symptoms",
+
+        "lifeTitle":
+            "Lifestyle & Other Important History",
+
+        "smoking":"Smoking",
+
+        "alcohol":"Alcohol",
+
+        "exercise":"Exercise",
+
+        "diet":"Diet",
+
+        "sleep":"Sleep",
+
+        "occupation":
+            "Occupation / Work Environment",
+
+        "otherHistory":
+            "Other Important Information",
+
+        "vaccineTitle":
+            "Vaccination Record",
+
+        "vaccineName":
+            "Vaccine",
+
+        "vaccineDate":
+            "Date",
+
+        "doseNo":
+            "Dose Number",
+
+        "vaccinePlace":
+            "Provider",
+
+        "emergencyTitle":
+            "Emergency Contact & Care Preferences",
+
+        "contactName":
+            "Contact Name",
+
+        "relation":
+            "Relationship",
+
+        "contactPhone":
+            "Phone",
+
+        "contactLang":
+            "Preferred Language",
+
+        "emergencyNote":
+            "Emergency Medical Notes",
+
+        "notesTitle":
+            "Notes & Document Index",
+
+        "insurance":
+            "Insurance / Coverage",
+
+        "clinic":
+            "Usual Healthcare Provider",
+
+        "notes":
+            "Other Notes",
+
+        "privacy":
+            "Data is stored in this browser's localStorage. This demo has no backend and does not automatically upload data. A production system should add encryption, authentication, backups, access control, and healthcare-law compliance.",
+
+        "add":
+            "Add Record",
+
+        "saved":
+            "Saved",
+
+        "deleted":
+            "Deleted",
+
+        "exported":
+            "Data exported"
+    },
+
+
+    ja: {
+
+        "nav.dashboard":"概要",
+        "nav.personal":"個人情報",
+        "nav.medical":"既往歴",
+        "nav.family":"家族歴",
+        "nav.surgery":"手術歴",
+        "nav.meds":"服薬歴",
+        "nav.allergy":"アレルギー",
+        "nav.life":"生活習慣",
+        "nav.vaccine":"予防接種",
+        "nav.emergency":"緊急連絡",
+        "nav.notes":"メモ・書類",
+
+        "language":"言語",
+
+        "title":"マイ電子健康記録",
+
+        "subtitle":
+            "大切な健康情報を美しく、わかりやすく一元管理します。",
+
+        "export":"JSON出力",
+
+        "save":"保存",
+
+        "private":"個人健康情報",
+
+        "complete":"入力率",
+
+        "medCount":"服薬数",
+
+        "allergyCount":"アレルギー",
+
+        "quick":"健康サマリー",
+
+        "live":"現在",
+
+        "blood":"血液型",
+
+        "height":"身長",
+
+        "weight":"体重",
+
+        "updated":"最終更新",
+
+        "important":"重要なお知らせ",
+
+        "alert":
+            "本サイトは個人の健康情報整理用であり、医師の診療や正式な診療録に代わるものではありません。出力データは安全に管理してください。",
+
+        "progress":"入力状況",
+
+        "personalTitle":"基本情報",
+
+        "name":"氏名",
+
+        "dob":"生年月日",
+
+        "gender":"性別",
+
+        "nationality":"国籍／居住地",
+
+        "id":"医療識別情報（任意）",
+
+        "phone":"電話",
+
+        "email":"メール",
+
+        "address":"住所",
+
+        "medicalTitle":"既往歴・疾病歴",
+
+        "medicalHint":
+            "診断、慢性疾患、重大疾患",
+
+        "condition":"疾患／診断名",
+
+        "diagnosed":"診断日",
+
+        "status":"現在の状態",
+
+        "doctor":"主な医療機関／医師",
+
+        "detail":"備考",
+
+        "familyTitle":"家族歴",
+
+        "familyHint":
+            "両親、兄弟姉妹、祖父母など",
+
+        "relative":"続柄",
+
+        "familyDisease":"疾患",
+
+        "age":"発症／診断年齢",
+
+        "familyStatus":"現在の状態",
+
+        "surgeryTitle":"手術・入院歴",
+
+        "operation":"手術／処置",
+
+        "operationDate":"日付",
+
+        "hospital":"病院／医療機関",
+
+        "anesthesia":
+            "麻酔（分かれば）",
+
+        "operationNote":
+            "結果／合併症／備考",
+
+        "medTitle":
+            "服薬歴・現在の薬",
+
+        "medHint":
+            "処方薬、市販薬、サプリメント",
+
+        "drug":"薬剤名",
+
+        "dose":"用量／単位",
+
+        "frequency":"頻度",
+
+        "reason":"目的",
+
+        "start":"開始日",
+
+        "end":"終了日",
+
+        "allergyTitle":
+            "アレルギー歴",
+
+        "allergyHint":
+            "薬剤、食物、環境",
+
+        "allergen":
+            "アレルゲン",
+
+        "allergyType":
+            "種類",
+
+        "reaction":
+            "反応／症状",
+
+        "lifeTitle":
+            "生活習慣・その他の重要情報",
+
+        "smoking":
+            "喫煙",
+
+        "alcohol":
+            "飲酒",
+
+        "exercise":
+            "運動",
+
+        "diet":
+            "食事",
+
+        "sleep":
+            "睡眠",
+
+        "occupation":
+            "職業／作業環境",
+
+        "otherHistory":
+            "その他の重要情報",
+
+        "vaccineTitle":
+            "予防接種記録",
+
+        "vaccineName":
+            "ワクチン名",
+
+        "vaccineDate":
+            "接種日",
+
+        "doseNo":
+            "回数",
+
+        "vaccinePlace":
+            "接種施設",
+
+        "emergencyTitle":
+            "緊急連絡先・医療希望",
+
+        "contactName":
+            "連絡先氏名",
+
+        "relation":
+            "続柄",
+
+        "contactPhone":
+            "電話",
+
+        "contactLang":
+            "希望言語",
+
+        "emergencyNote":
+            "緊急時の医療メモ",
+
+        "notesTitle":
+            "メモ・書類情報",
+
+        "insurance":
+            "保険／医療保障",
+
+        "clinic":
+            "かかりつけ医療機関",
+
+        "notes":
+            "その他のメモ",
+
+        "privacy":
+            "データはブラウザのlocalStorageに保存されます。このデモにはバックエンドがなく、自動的にオンラインへ送信されません。本番環境では暗号化、認証、バックアップ、アクセス制御、医療関連法令への対応が必要です。",
+
+        "add":
+            "追加",
+
+        "saved":
+            "保存しました",
+
+        "deleted":
+            "削除しました",
+
+        "exported":
+            "データを出力しました"
+    },
+
+
+    ko: {
+
+        "nav.dashboard":"대시보드",
+        "nav.personal":"개인 정보",
+        "nav.medical":"병력",
+        "nav.family":"가족력",
+        "nav.surgery":"수술력",
+        "nav.meds":"복약력",
+        "nav.allergy":"알레르기",
+        "nav.life":"생활 습관",
+        "nav.vaccine":"예방접종",
+        "nav.emergency":"긴급 연락",
+        "nav.notes":"메모·문서",
+
+        "language":"언어",
+
+        "title":"나의 전자 건강 기록",
+
+        "subtitle":
+            "중요한 건강 정보를 아름답고 보기 쉽게 한곳에서 관리하세요.",
+
+        "export":"JSON 내보내기",
+
+        "save":"저장",
+
+        "private":"개인 건강 정보",
+
+        "complete":"완성도",
+
+        "medCount":"복약 항목",
+
+        "allergyCount":"알레르기",
+
+        "quick":"건강 요약",
+
+        "live":"현재",
+
+        "blood":"혈액형",
+
+        "height":"키",
+
+        "weight":"체중",
+
+        "updated":"최근 업데이트",
+
+        "important":"중요 안내",
+
+        "alert":
+            "이 웹사이트는 개인 건강 정보 정리용이며 의사의 진료나 공식 의무기록을 대체하지 않습니다. 내보낸 데이터는 안전하게 보호하세요.",
+
+        "progress":
+            "입력 완성도",
+
+        "personalTitle":
+            "기본 개인 정보",
+
+        "name":"이름",
+
+        "dob":"생년월일",
+
+        "gender":"성별",
+
+        "nationality":
+            "국적／거주지",
+
+        "id":
+            "의료 식별 정보(선택)",
+
+        "phone":
+            "전화",
+
+        "email":
+            "이메일",
+
+        "address":
+            "주소",
+
+        "medicalTitle":
+            "질병／과거 병력",
+
+        "medicalHint":
+            "진단, 만성질환, 주요 질환",
+
+        "condition":
+            "질환／진단명",
+
+        "diagnosed":
+            "진단일",
+
+        "status":
+            "현재 상태",
+
+        "doctor":
+            "주요 병원／의사",
+
+        "detail":
+            "메모",
+
+        "familyTitle":
+            "가족력",
+
+        "familyHint":
+            "부모, 형제자매, 조부모 등",
+
+        "relative":
+            "가족 관계",
+
+        "familyDisease":
+            "질환",
+
+        "age":
+            "발병／진단 나이",
+
+        "familyStatus":
+            "현재 상태",
+
+        "surgeryTitle":
+            "수술／입원력",
+
+        "operation":
+            "수술／처치",
+
+        "operationDate":
+            "날짜",
+
+        "hospital":
+            "병원／의료기관",
+
+        "anesthesia":
+            "마취 방법(알면)",
+
+        "operationNote":
+            "결과／합병증／메모",
+
+        "medTitle":
+            "복약력／현재 복용약",
+
+        "medHint":
+            "처방약, 일반의약품, 건강보조제",
+
+        "drug":
+            "약품명",
+
+        "dose":
+            "용량／단위",
+
+        "frequency":
+            "복용 빈도",
+
+        "reason":
+            "용도",
+
+        "start":
+            "시작일",
+
+        "end":
+            "종료일",
+
+        "allergyTitle":
+            "알레르기력",
+
+        "allergyHint":
+            "약물, 음식, 환경",
+
+        "allergen":
+            "알레르겐",
+
+        "allergyType":
+            "종류",
+
+        "reaction":
+            "반응／증상",
+
+        "lifeTitle":
+            "생활 습관 및 기타 중요 병력",
+
+        "smoking":
+            "흡연",
+
+        "alcohol":
+            "음주",
+
+        "exercise":
+            "운동",
+
+        "diet":
+            "식습관",
+
+        "sleep":
+            "수면",
+
+        "occupation":
+            "직업／작업 환경",
+
+        "otherHistory":
+            "기타 중요 정보",
+
+        "vaccineTitle":
+            "예방접종 기록",
+
+        "vaccineName":
+            "백신명",
+
+        "vaccineDate":
+            "접종일",
+
+        "doseNo":
+            "접종 회차",
+
+        "vaccinePlace":
+            "접종 기관",
+
+        "emergencyTitle":
+            "긴급 연락처 및 의료 선호",
+
+        "contactName":
+            "연락처 이름",
+
+        "relation":
+            "관계",
+
+        "contactPhone":
+            "전화",
+
+        "contactLang":
+            "선호 언어",
+
+        "emergencyNote":
+            "긴급 의료 메모",
+
+        "notesTitle":
+            "메모 및 문서 정보",
+
+        "insurance":
+            "보험／의료 보장",
+
+        "clinic":
+            "주 이용 의료기관",
+
+        "notes":
+            "기타 메모",
+
+        "privacy":
+            "데이터는 이 브라우저의 localStorage에 저장됩니다. 이 데모에는 백엔드가 없으며 자동으로 인터넷에 업로드되지 않습니다. 실제 서비스에서는 암호화, 인증, 백업, 접근 제어 및 의료 관련 법규 준수가 필요합니다.",
+
+        "add":
+            "추가",
+
+        "saved":
+            "저장했습니다",
+
+        "deleted":
+            "삭제했습니다",
+
+        "exported":
+            "데이터를 내보냈습니다"
+    },
+
+
+    vi: {
+
+        "nav.dashboard":"Tổng quan",
+        "nav.personal":"Thông tin cá nhân",
+        "nav.medical":"Tiền sử bệnh",
+        "nav.family":"Tiền sử gia đình",
+        "nav.surgery":"Tiền sử phẫu thuật",
+        "nav.meds":"Thuốc",
+        "nav.allergy":"Dị ứng",
+        "nav.life":"Lối sống",
+        "nav.vaccine":"Tiêm chủng",
+        "nav.emergency":"Liên hệ khẩn cấp",
+        "nav.notes":"Ghi chú & hồ sơ",
+
+        "language":"Ngôn ngữ",
+
+        "title":
+            "Hồ sơ sức khỏe điện tử cá nhân",
+
+        "subtitle":
+            "Quản lý thông tin sức khỏe quan trọng trong một giao diện đẹp và dễ đọc.",
+
+        "export":
+            "Xuất JSON",
+
+        "save":
+            "Lưu",
+
+        "private":
+            "Dữ liệu sức khỏe cá nhân",
+
+        "complete":
+            "Mức độ hoàn thiện",
+
+        "medCount":
+            "Loại thuốc",
+
+        "allergyCount":
+            "Dị ứng",
+
+        "quick":
+            "Tóm tắt sức khỏe",
+
+        "live":
+            "HIỆN TẠI",
+
+        "blood":
+            "Nhóm máu",
+
+        "height":
+            "Chiều cao",
+
+        "weight":
+            "Cân nặng",
+
+        "updated":
+            "Cập nhật lần cuối",
+
+        "important":
+            "Lưu ý quan trọng",
+
+        "alert":
+            "Trang web này dùng để sắp xếp thông tin sức khỏe cá nhân, không thay thế việc khám chữa bệnh hoặc hồ sơ y tế chính thức. Hãy bảo vệ dữ liệu được xuất ra.",
+
+        "progress":
+            "Mức độ hoàn thiện",
+
+        "personalTitle":
+            "Thông tin cá nhân",
+
+        "name":
+            "Họ tên",
+
+        "dob":
+            "Ngày sinh",
+
+        "gender":
+            "Giới tính",
+
+        "nationality":
+            "Quốc tịch / Nơi cư trú",
+
+        "id":
+            "Mã nhận dạng y tế (Tùy chọn)",
+
+        "phone":
+            "Điện thoại",
+
+        "email":
+            "Email",
+
+        "address":
+            "Địa chỉ",
+
+        "medicalTitle":
+            "Tiền sử bệnh / Bệnh đã mắc",
+
+        "medicalHint":
+            "Chẩn đoán, bệnh mạn tính, bệnh quan trọng",
+
+        "condition":
+            "Bệnh / Chẩn đoán",
+
+        "diagnosed":
+            "Ngày chẩn đoán",
+
+        "status":
+            "Tình trạng hiện tại",
+
+        "doctor":
+            "Cơ sở y tế / Bác sĩ chính",
+
+        "detail":
+            "Ghi chú",
+
+        "familyTitle":
+            "Tiền sử bệnh gia đình",
+
+        "familyHint":
+            "Cha mẹ, anh chị em, ông bà...",
+
+        "relative":
+            "Người thân",
+
+        "familyDisease":
+            "Bệnh",
+
+        "age":
+            "Tuổi khởi phát / chẩn đoán",
+
+        "familyStatus":
+            "Tình trạng hiện tại",
+
+        "surgeryTitle":
+            "Tiền sử phẫu thuật / nhập viện",
+
+        "operation":
+            "Phẫu thuật / Thủ thuật",
+
+        "operationDate":
+            "Ngày",
+
+        "hospital":
+            "Bệnh viện / Cơ sở y tế",
+
+        "anesthesia":
+            "Gây mê (nếu biết)",
+
+        "operationNote":
+            "Kết quả / Biến chứng / Ghi chú",
+
+        "medTitle":
+            "Tiền sử dùng thuốc / Thuốc hiện tại",
+
+        "medHint":
+            "Thuốc kê đơn, không kê đơn, thực phẩm bổ sung",
+
+        "drug":
+            "Tên thuốc",
+
+        "dose":
+            "Liều / Đơn vị",
+
+        "frequency":
+            "Tần suất",
+
+        "reason":
+            "Mục đích",
+
+        "start":
+            "Ngày bắt đầu",
+
+        "end":
+            "Ngày kết thúc",
+
+        "allergyTitle":
+            "Tiền sử dị ứng",
+
+        "allergyHint":
+            "Thuốc, thực phẩm, môi trường",
+
+        "allergen":
+            "Tác nhân dị ứng",
+
+        "allergyType":
+            "Loại",
+
+        "reaction":
+            "Phản ứng / Triệu chứng",
+
+        "lifeTitle":
+            "Lối sống & thông tin quan trọng khác",
+
+        "smoking":
+            "Hút thuốc",
+
+        "alcohol":
+            "Rượu bia",
+
+        "exercise":
+            "Tập luyện",
+
+        "diet":
+            "Chế độ ăn",
+
+        "sleep":
+            "Giấc ngủ",
+
+        "occupation":
+            "Nghề nghiệp / Môi trường làm việc",
+
+        "otherHistory":
+            "Thông tin quan trọng khác",
+
+        "vaccineTitle":
+            "Lịch sử tiêm chủng",
+
+        "vaccineName":
+            "Tên vắc-xin",
+
+        "vaccineDate":
+            "Ngày tiêm",
+
+        "doseNo":
+            "Mũi số",
+
+        "vaccinePlace":
+            "Cơ sở tiêm",
+
+        "emergencyTitle":
+            "Liên hệ khẩn cấp & mong muốn chăm sóc",
+
+        "contactName":
+            "Tên liên hệ",
+
+        "relation":
+            "Mối quan hệ",
+
+        "contactPhone":
+            "Điện thoại",
+
+        "contactLang":
+            "Ngôn ngữ ưu tiên",
+
+        "emergencyNote":
+            "Ghi chú y tế khẩn cấp",
+
+        "notesTitle":
+            "Ghi chú & hồ sơ",
+
+        "insurance":
+            "Bảo hiểm / Quyền lợi y tế",
+
+        "clinic":
+            "Cơ sở y tế thường dùng",
+
+        "notes":
+            "Ghi chú khác",
+
+        "privacy":
+            "Dữ liệu được lưu trong localStorage của trình duyệt. Bản demo này không có máy chủ và không tự động tải dữ liệu lên mạng. Sản phẩm thực tế cần mã hóa, xác thực, sao lưu, kiểm soát quyền truy cập và tuân thủ quy định y tế.",
+
+        "add":
+            "Thêm",
+
+        "saved":
+            "Đã lưu",
+
+        "deleted":
+            "Đã xóa",
+
+        "exported":
+            "Đã xuất dữ liệu"
+    }
+
+};
+
+
+/* ==========================================================
+   DATA
+========================================================== */
+
+let data = JSON.parse(
+    localStorage.getItem("myHealthPassport")
+    ||
+    `{
+        "profile": {},
+        "conditions": [],
+        "family": [],
+        "surgeries": [],
+        "medications": [],
+        "allergies": [],
+        "vaccines": [],
+        "meta": {}
+    }`
+);
+
+if (!data.vaccines) {
+    data.vaccines = [];
+}
+
+if (!data.meta) {
+    data.meta = {};
+}
+
+if (!data.profile) {
+    data.profile = {};
+}
+
+let lang =
+    localStorage.getItem("myHealthLang")
+    ||
+    "zh";
+
+
+/* ==========================================================
+   HELPERS
+========================================================== */
+
+const $ = selector =>
+    document.querySelector(selector);
+
+const $$ = selector =>
+    [...document.querySelectorAll(selector)];
+
+
+function t(key) {
+
+    return (
+        I18N[lang] &&
+        I18N[lang][key]
+    )
+    ||
+    I18N.zh[key]
+    ||
+    key;
+}
+
+
+function showToast(message) {
+
+    const toast =
+        $("#toast");
+
+    toast.textContent =
+        message;
+
+    toast.classList.add("show");
+
+    setTimeout(
+        () => {
+            toast.classList.remove("show");
+        },
+        1800
+    );
+}
+
+
+/* ==========================================================
+   LANGUAGE
+========================================================== */
+
+function applyLanguage() {
+
+    document.documentElement.lang =
+        {
+            zh: "zh-Hant",
+            en: "en",
+            ja: "ja",
+            ko: "ko",
+            vi: "vi"
+        }[lang];
+
+
+    $$("[data-i18n]").forEach(
+        element => {
+
+            element.textContent =
+                t(element.dataset.i18n);
+
+        }
+    );
+
+
+    $("#languageSelect").value =
+        lang;
+
+
+    renderAll();
+}
+
+
+$("#languageSelect")
+.addEventListener(
+    "change",
+    event => {
+
+        lang =
+            event.target.value;
+
+        localStorage.setItem(
+            "myHealthLang",
+            lang
+        );
+
+        applyLanguage();
+
+    }
+);
+
+
+/* ==========================================================
+   NAVIGATION
+========================================================== */
+
+$$(".nav button").forEach(
+    button => {
+
+        button.addEventListener(
+            "click",
+            () => {
+
+                $$(".nav button")
+                .forEach(
+                    item =>
+                        item.classList.remove(
+                            "active"
+                        )
+                );
+
+
+                button.classList.add(
+                    "active"
+                );
+
+
+                $$(".section")
+                .forEach(
+                    section =>
+                        section.classList.remove(
+                            "active"
+                        )
+                );
+
+
+                const target =
+                    document.getElementById(
+                        button.dataset.section
+                    );
+
+
+                if (target) {
+
+                    target.classList.add(
+                        "active"
+                    );
+
+                }
+
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+
+            }
+        );
+
+    }
+);
+
+
+/* ==========================================================
+   PROFILE
+========================================================== */
+
+function collectProfile() {
+
+    $$("[data-key]")
+    .forEach(
+        element => {
+
+            data.profile[
+                element.dataset.key
+            ] =
+                element.value;
+
+        }
+    );
+
+
+    data.meta.updated =
+        new Date().toISOString();
+}
+
+
+function loadProfile() {
+
+    $$("[data-key]")
+    .forEach(
+        element => {
+
+            const key =
+                element.dataset.key;
+
+            if (
+                data.profile[key]
+                !== undefined
+            ) {
+
+                element.value =
+                    data.profile[key];
+
+            }
+
+        }
+    );
+}
+
+
+$$("[data-key]")
+.forEach(
+    element => {
+
+        element.addEventListener(
+            "input",
+            () => {
+
+                collectProfile();
+
+                updateDashboard();
+
+            }
+        );
+
+    }
+);
+
+
+/* ==========================================================
+   ADD RECORD
+========================================================== */
+
+function addRecord(type) {
+
+    const maps = {
+
+        conditions: [
+            "condition",
+            "diagnosed",
+            "conditionStatus",
+            "conditionDoctor",
+            "conditionDetail"
+        ],
+
+        family: [
+            "relative",
+            "familyDisease",
+            "familyAge",
+            "familyStatus"
+        ],
+
+        surgeries: [
+            "operation",
+            "operationDate",
+            "hospital",
+            "anesthesia",
+            "operationNote"
+        ],
+
+        medications: [
+            "drug",
+            "dose",
+            "frequency",
+            "reason",
+            "start",
+            "end"
+        ],
+
+        allergies: [
+            "allergen",
+            "allergyType",
+            "reaction"
+        ],
+
+        vaccines: [
+            "vaccineName",
+            "vaccineDate",
+            "doseNo",
+            "vaccinePlace"
+        ]
+
+    };
+
+
+    const obj = {};
+
+
+    (maps[type] || [])
+    .forEach(
+        id => {
+
+            const element =
+                document.getElementById(id);
+
+            if (element) {
+
+                obj[id] =
+                    element.value;
+
+            }
+
+        }
+    );
+
+
+    const meaningful =
+        Object.values(obj)
+        .some(
+            value =>
+                String(value).trim()
+        );
+
+
+    if (!meaningful) {
+
+        showToast(
+            "Please enter information"
+        );
+
+        return;
+    }
+
+
+    data[type].push({
+        ...obj,
+        id: Date.now()
+    });
+
+
+    (maps[type] || [])
+    .forEach(
+        id => {
+
+            const element =
+                document.getElementById(id);
+
+            if (element) {
+
+                element.value = "";
+
+            }
+
+        }
+    );
+
+
+    save(false);
+
+    renderAll();
+
+    showToast(
+        t("saved")
+    );
+}
+
+
+/* ==========================================================
+   DELETE RECORD
+========================================================== */
+
+function removeRecord(
+    type,
+    id
+) {
+
+    data[type] =
+        data[type]
+        .filter(
+            item =>
+                item.id !== id
+        );
+
+
+    save(false);
+
+    renderAll();
+
+    showToast(
+        t("deleted")
+    );
+}
+
+
+/* ==========================================================
+   ESCAPE HTML
+========================================================== */
+
+function escapeHTML(value) {
+
+    return String(
+        value ?? ""
+    )
+    .replace(
+        /[&<>"']/g,
+        character => {
+
+            const entities = {
+
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+
+            };
+
+            return entities[
+                character
+            ];
+
+        }
+    );
+}
+
+
+/* ==========================================================
+   RENDER LIST
+========================================================== */
+
+function renderList(type) {
+
+    const box =
+        document.getElementById(
+            type + "List"
+        );
+
+
+    if (!box) {
+        return;
+    }
+
+
+    const arr =
+        data[type] || [];
+
+
+    if (!arr.length) {
+
+        box.innerHTML =
+            `<div class="empty">—</div>`;
+
+        return;
+    }
+
+
+    const title = {
+
+        conditions:
+            item =>
+                `${item.condition || "—"}`,
+
+        family:
+            item =>
+                `${item.relative || "—"} · ${item.familyDisease || "—"}`,
+
+        surgeries:
+            item =>
+                `${item.operation || "—"}`,
+
+        medications:
+            item =>
+                `${item.drug || "—"} · ${item.dose || ""}`,
+
+        allergies:
+            item =>
+                `${item.allergen || "—"}`,
+
+        vaccines:
+            item =>
+                `${item.vaccineName || "—"} · ${item.vaccineDate || ""}`
+
+    }[type];
+
+
+    const sub = {
+
+        conditions:
+            item =>
+                [
+                    item.diagnosed,
+                    item.conditionStatus,
+                    item.conditionDoctor,
+                    item.conditionDetail
+                ]
+                .filter(Boolean)
+                .join(" · "),
+
+        family:
+            item =>
+                [
+                    item.age &&
+                        ("Age " + item.age),
+
+                    item.familyStatus
+
+                ]
+                .filter(Boolean)
+                .join(" · "),
+
+        surgeries:
+            item =>
+                [
+                    item.operationDate,
+                    item.hospital,
+                    item.anesthesia,
+                    item.operationNote
+                ]
+                .filter(Boolean)
+                .join(" · "),
+
+        medications:
+            item =>
+                [
+                    item.frequency,
+                    item.reason,
+                    item.start &&
+                        ("Start " + item.start),
+                    item.end &&
+                        ("End " + item.end)
+                ]
+                .filter(Boolean)
+                .join(" · "),
+
+        allergies:
+            item =>
+                [
+                    item.allergyType,
+                    item.reaction
+                ]
+                .filter(Boolean)
+                .join(" · "),
+
+        vaccines:
+            item =>
+                [
+                    item.doseNo &&
+                        ("Dose " + item.doseNo),
+                    item.vaccinePlace
+                ]
+                .filter(Boolean)
+                .join(" · ")
+
+    }[type];
+
+
+    box.innerHTML =
+        arr
+        .map(
+            item => `
+
+            <div class="list-item">
+
+                <div class="item-main">
+
+                    <strong>
+                        ${escapeHTML(
+                            title(item)
+                        )}
+                    </strong>
+
+                    <span>
+                        ${escapeHTML(
+                            sub(item) || "—"
+                        )}
+                    </span>
+
+                </div>
+
+                <button
+                    class="icon-btn"
+                    onclick="
+                        removeRecord(
+                            '${type}',
+                            ${item.id}
+                        )
+                    "
+                >
+                    ✕
+                </button>
+
+            </div>
+
+        `
+        )
+        .join("");
+}
+
+
+/* ==========================================================
+   SAVE
+========================================================== */
+
+function save(
+    show = true
+) {
+
+    collectProfile();
+
+
+    localStorage.setItem(
+        "myHealthPassport",
+        JSON.stringify(data)
+    );
+
+
+    updateDashboard();
+
+
+    if (show) {
+
+        showToast(
+            t("saved")
+        );
+
+    }
+
+}
+
+
+$("#saveBtn")
+.onclick = () =>
+    save(true);
+
+
+/* ==========================================================
+   DASHBOARD
+========================================================== */
+
+function updateDashboard() {
+
+    $("#heroName").textContent =
+        data.profile.name ||
+        "Your Name";
+
+
+    const meta =
+        [
+            data.profile.dob,
+            data.profile.gender,
+            data.profile.nationality
+        ]
+        .filter(Boolean)
+        .join(" · ");
+
+
+    $("#heroMeta").textContent =
+        meta || "—";
+
+
+    $("#dashBlood").value =
+        data.profile.blood ||
+        "—";
+
+
+    $("#dashHeight").value =
+        data.profile.height
+            ? data.profile.height + " cm"
+            : "—";
+
+
+    $("#dashWeight").value =
+        data.profile.weight
+            ? data.profile.weight + " kg"
+            : "—";
+
+
+    $("#dashUpdated").value =
+        data.meta.updated
+            ? new Date(
+                data.meta.updated
+            ).toLocaleString()
+            : "—";
+
+
+    $("#medCount").textContent =
+        (
+            data.medications || []
+        ).length;
+
+
+    $("#allergyCount").textContent =
+        (
+            data.allergies || []
+        ).length;
+
+
+    const fields =
+        $$("[data-key]").length;
+
+
+    const filled =
+        $$("[data-key]")
+        .filter(
+            element =>
+                String(
+                    element.value
+                ).trim()
+        )
+        .length;
+
+
+    const percentage =
+        fields
+            ? Math.round(
+                filled / fields * 100
+            )
+            : 0;
+
+
+    $("#completion").textContent =
+        percentage + "%";
+
+
+    $("#progressBar").style.width =
+        percentage + "%";
+
+
+    $("#progressText").textContent =
+        filled + " / " + fields;
+}
+
+
+/* ==========================================================
+   RENDER ALL
+========================================================== */
+
+function renderAll() {
+
+    loadProfile();
+
+
+    [
+        "conditions",
+        "family",
+        "surgeries",
+        "medications",
+        "allergies",
+        "vaccines"
+    ]
+    .forEach(
+        renderList
+    );
+
+
+    updateDashboard();
+}
+
+
+/* ==========================================================
+   EXPORT JSON
+========================================================== */
+
+$("#exportBtn")
+.onclick = () => {
+
+    collectProfile();
+
+
+    const json =
+        JSON.stringify(
+            data,
+            null,
+            2
+        );
+
+
+    const blob =
+        new Blob(
+            [json],
+            {
+                type:
+                    "application/json"
+            }
+        );
+
+
+    const url =
+        URL.createObjectURL(
+            blob
+        );
+
+
+    const link =
+        document.createElement(
+            "a"
+        );
+
+
+    link.href = url;
+
+    link.download =
+        "my-health-passport.json";
+
+
+    document.body.appendChild(
+        link
+    );
+
+
+    link.click();
+
+
+    link.remove();
+
+
+    URL.revokeObjectURL(
+        url
+    );
+
+
+    showToast(
+        t("exported")
+    );
+};
+
+
+/* ==========================================================
+   START APP
+========================================================== */
+
+applyLanguage();
+
+</script>
+
+</body>
+</html>
